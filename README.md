@@ -1,20 +1,9 @@
 <p align="center">
-  <b style="font-size:28px">my-agent ☁️🤖</b>
+  <b style="font-size:28px">ai application</b>
 </p>
 <p align="center">
  a durable AI agent on Cloudflare that remembers, keeps files, and runs on your OpenAI key, your Gemini key, or free Workers AI
 </p>
-
-<p align="center">
-  <a href="#run-it"><img alt="Node" src="https://img.shields.io/badge/node-22.19%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white" /></a>
-  <a href="#architecture"><img alt="Cloudflare" src="https://img.shields.io/badge/cloudflare-durable%20objects-f6821f?style=flat-square&logo=cloudflare&logoColor=white" /></a>
-  <a href="#models-and-api-keys"><img alt="Models" src="https://img.shields.io/badge/models-openai%20%C2%B7%20gemini%20%C2%B7%20workers%20ai-7c5cff?style=flat-square" /></a>
-  <a href="#services"><img alt="Channels" src="https://img.shields.io/badge/channels-http%20%C2%B7%20websocket%20%C2%B7%20web%20chat-3FCF8E?style=flat-square" /></a>
-  <a href="#put-it-online"><img alt="Server" src="https://img.shields.io/badge/server-none%20to%20run-646CFF?style=flat-square" /></a>
-</p>
-
-
-> **⚠️ Honest framing.** my-agent is a small starter project built from the Cloudflare Agents quick start (https://developers.cloudflare.com/agents/). It is one agent class, not a finished product. The code type-checks, bundles for Cloudflare Workers, and was run locally to confirm that the model choice, the `/health` and `?info` routes, the token check and the web chat page work. It has **not** been tested with a real OpenAI or Gemini key, so no live model answer was seen, and it has not been deployed. Pi Durable, the agent loop underneath, is marked experimental by Cloudflare and may change between releases.
 
 
 ## Table of contents
@@ -33,9 +22,6 @@
 12. [Local development](#local-development)
 13. [Extending](#extending)
 14. [Troubleshooting](#troubleshooting)
-15. [Known limitations](#known-limitations)
-16. [Credits](#credits)
-
 
 
 ## Run it
@@ -224,20 +210,6 @@ flowchart LR
 
 ## Project layout
 
-```
-my-agent/
-├── src/
-│   ├── index.ts               # Worker entry and the Assistant Durable Object
-│   ├── models.ts              # OpenAI, Gemini and Workers AI selection
-│   ├── ui.ts                  # the web chat page
-│   └── env.d.ts               # types for secrets and settings
-├── wrangler.jsonc             # AI binding, Durable Object, settings
-├── .dev.vars.example          # local keys template
-├── tsconfig.json
-├── package.json, package-lock.json
-└── README.md
-```
-
 | Path | Role |
 | --- | --- |
 | `src/index.ts` | Routes requests, checks the token, runs the harness, workspace and WebSockets |
@@ -296,35 +268,3 @@ npm run typecheck
 - **Restyle the chat** — the CSS variables at the top of `src/ui.ts`.
 
 
-
-## Troubleshooting
-
-| Problem | Fix |
-| --- | --- |
-| `/health` says `MODEL_PROVIDER=openai but OPENAI_API_KEY is not set` | Add the key to `.dev.vars`, or run `wrangler secret put OPENAI_API_KEY` in production |
-| `/health` says a model is not available | Use a model name from the list in the message, or remove `MODEL_ID` |
-| Replies say `unanswered` | The model call failed. Check the key, the model name and your account quota |
-| The agent uses Workers AI although I set a key | The key is empty or in the wrong place. Local keys go in `.dev.vars`, production keys in `wrangler secret put`. Restart `npm run dev` |
-| `401 Unauthorized` | `AUTH_TOKEN` is set. Send `Authorization: Bearer <token>`, or `?token=` for WebSockets, or type it in the page's token box |
-| The chat page says `disconnected` | Check the agent name and token, and that the Worker is running |
-| Wrangler asks to log in | Workers AI runs remotely. Run `npx wrangler login` |
-| Types are missing (`Env` not found) | Run `npm run types` |
-| Changed the model but the agent still uses the old one | An existing session keeps its model. Use a new agent name |
-| `Do not define fetch() or alarm()` style errors | The Lifecycle owns them. Put HTTP code in `onRequest` |
-
-
-
-## Known limitations
-
-- Not tested with a real OpenAI or Gemini key, and not deployed.
-- The agent's model is fixed when its session starts. There is no per-message model switch.
-- The chat page shows the final answer only, not streaming text or tool calls.
-- One shared `AUTH_TOKEN` for everyone. There are no user accounts.
-- Default model names (`gpt-4.1-mini`, `gemini-2.5-flash`) were chosen for cost and availability and may be retired by the providers. Set `MODEL_ID` if so.
-- Pi Durable is experimental. The Pi packages resolved to 1.9.x, which is what the installed `agents` release expects, although the docs text still says 1.8.0.
-
-
-
-## Credits
-
-Built on the [Cloudflare Agents SDK](https://developers.cloudflare.com/agents/), [Cloudflare Workers](https://workers.cloudflare.com), [Durable Objects](https://developers.cloudflare.com/durable-objects/), [Workers AI](https://developers.cloudflare.com/workers-ai/), [Pi](https://pi.dev/), [OpenAI](https://platform.openai.com) and [Google Gemini](https://ai.google.dev).

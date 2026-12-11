@@ -1,0 +1,13 @@
+# Copy to .dev.vars for local runs. For production use: npx wrangler secret put NAME
+# Leave a key empty to skip that provider. With neither key, Workers AI is used (no key needed).
+OPENAI_API_KEY=
+GEMINI_API_KEY=
+
+# auto (default) | openai | google | workers-ai
+MODEL_PROVIDER=auto
+# Optional model override, e.g. gpt-4.1, gpt-5-mini, gemini-2.5-pro
+MODEL_ID=
+
+# Optional: if set, every /agents request must send this token
+# (Authorization: Bearer <token> or ?token=<token>)
+AUTH_TOKEN=

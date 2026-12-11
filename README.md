@@ -1,10 +1,3 @@
-<p align="center">
-  <b style="font-size:28px">ai application</b>
-</p>
-<p align="center">
- a durable AI agent on Cloudflare that remembers, keeps files, and runs on your OpenAI key, your Gemini key, or free Workers AI
-</p>
-
 
 ## Table of contents
 
